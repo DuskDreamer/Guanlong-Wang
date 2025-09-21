@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Intervention System - SMART Launch</title>
+    <script src="https://unpkg.com/fhirclient/build/fhir-client.js"></script>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>🏥 Emergency Intervention System</h1>
+        <p>Launching SMART on FHIR Application...</p>
+        <div id="loading" style="margin: 20px;">
+            <div style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 2s linear infinite; margin: 0 auto;"></div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+        // SMART on FHIR Launch
+        FHIR.oauth2.authorize({
+            clientId: "emergency-intervention-system",
+            scope: "launch launch/patient launch/encounter patient/*.read user/*.read openid fhirUser profile offline_access",
+            redirectUri: window.location.origin + "/",
+            pkce: true
+        }).catch(function(error) {
+            console.error("SMART Launch Error:", error);
+            document.body.innerHTML = `
+                <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+                    <h1 style="color: #e74c3c;">Launch Failed</h1>
+                    <p>Unable to launch SMART on FHIR application</p>
+                    <p style="color: #7f8c8d;">Error: ${error.message || error}</p>
+                    <button onclick="location.reload()" style="padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        Retry
+                    </button>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
